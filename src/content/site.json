@@ -8,7 +8,7 @@
     "proof": [
       { "value": "20+", "label": "év a szakmában", "placeholder": true },
       { "value": "4,9", "label": "vendégértékelés", "placeholder": true },
-      { "value": "Dabas", "label": "családi műhely" }
+      { "value": "Dabas", "label": "családi műhely", "placeholder": true }
     ]
   },
   "manifesto": {

@@ -35,16 +35,16 @@ for await (const file of walk(dist)) {
       else out = fix(val, prefix);
       return `${attr}="${out}"`;
     });
-    html = html.replace(/(["'(])\/_astro\//g, `$1${prefix}_astro/`);
+    html = html.replace(/(["'(])\/assets\//g, `$1${prefix}assets/`);
     html = html.replaceAll('data-root="__ROOT__"', `data-root="${prefix}"`);
     html = html.replace(/(application\/ld\+json">[^<]*)/g, (m) => m.replaceAll('"/img/', `"${prefix}img/`));
     await fs.writeFile(file, html);
     pages++;
   } else if (file.endsWith('.css')) {
     let css = await fs.readFile(file, 'utf8');
-    css = css.replaceAll('url(/_astro/', 'url(./').replaceAll('url("/_astro/', 'url("./');
+    css = css.replaceAll('url(/assets/', 'url(./').replaceAll('url("/assets/', 'url("./');
     await fs.writeFile(file, css);
-  } else if (file.endsWith('.js') && file.includes('_astro')) {
+  } else if (file.endsWith('.js') && file.includes('assets')) {
     // chunks import each other relatively; nothing to do
   }
 }

@@ -21,7 +21,7 @@ Every page SHALL show a header with the typeset wordmark "Virág Mindenkinek", l
 - **THEN** the header remains available at the top of the viewport and its links scroll to or open the matching section or page
 
 #### Scenario: Mobile menu
-- **WHEN** the viewport is narrower than 768 px
+- **WHEN** the viewport is narrower than 1024 px
 - **THEN** navigation collapses into a menu button that opens a full-screen menu with the same links
 
 ### Requirement: Footer with contact details

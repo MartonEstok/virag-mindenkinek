@@ -51,12 +51,14 @@ Inquiry and checkout forms use native constraint validation with custom Hungaria
 License-free photos from Unsplash and Pexels, chosen for soft natural light and cream/blush/green tones, processed at build by Astro's image pipeline into AVIF/WebP at several widths. Each file is listed in `credits.json`. AI-generated images only where no free photo fits (for example a shopfront mood shot), also credited.
 
 ### Pages
-- `/` homepage (sections per `homepage-content` spec)
-- `/bolt/` catalog with category filter
-- `/bolt/<slug>/` product pages generated from `products.json`
-- `/kosar/` cart and demo checkout
-- `/kapcsolat/` inquiry form (also available as an overlay from every quote button)
-- `/kepek/` image credits
+- `index.html` homepage (sections per `homepage-content` spec)
+- `bolt.html` catalog with category filter
+- `bolt/<slug>.html` product pages generated from `products.json`
+- `kosar.html` cart and demo checkout
+- `kapcsolat.html` inquiry form (also available as an overlay from every quote button)
+- `kepek.html` image credits
+
+Pages are flat `.html` files (Astro `build.format: 'file'`) and built assets live in `assets/`, because the preview host rejects folders starting with an underscore.
 
 ### Delivery
 `npm run build` outputs `dist/`. The preview is published from `dist/` as a private artifact for Marton; Astro is configured with relative asset paths and directory-style URLs so it works under the artifact's path. The source stays in this repo on a feature branch with a PR for review.
