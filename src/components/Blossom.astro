@@ -1,0 +1,14 @@
+---
+// Original rosette mark used in the wordmark and marquee.
+const { class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="currentColor">
+  <g transform="translate(20 20)">
+    <ellipse rx="5.4" ry="10.4" cy="-9" />
+    <ellipse rx="5.4" ry="10.4" cy="-9" transform="rotate(72)" />
+    <ellipse rx="5.4" ry="10.4" cy="-9" transform="rotate(144)" />
+    <ellipse rx="5.4" ry="10.4" cy="-9" transform="rotate(216)" />
+    <ellipse rx="5.4" ry="10.4" cy="-9" transform="rotate(288)" />
+    <circle r="3.3" fill="var(--paper, #f6f1e9)" opacity=".85" />
+  </g>
+</svg>

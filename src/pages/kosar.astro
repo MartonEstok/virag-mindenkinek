@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Kosár – Virág Mindenkinek" description="Kosár és bemutató pénztár." page="cart" solidHeader>
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Kosár</span>
+      <h1 class="display" style="margin-top:1.2rem">Rendelésed</h1>
+    </div>
+  </section>
+  <div class="container" id="cart-page">
+    <div id="cart-empty" class="empty" hidden>
+      <p class="lead">A kosarad üres.</p>
+      <a class="btn" href="/bolt.html">Irány a bolt</a>
+    </div>
+    <div class="checkout" id="checkout" hidden>
+      <div>
+        <div id="cart-page-lines"></div>
+        <form id="checkout-form" class="form form--cols" style="margin-top:3rem" novalidate>
+          <fieldset class="field full" style="border:0;padding:0;margin:0">
+            <legend>Átvétel módja</legend>
+            <div class="choice">
+              <label class="pill"><input type="radio" name="mode" value="delivery" checked /><span>Kiszállítás</span></label>
+              <label class="pill"><input type="radio" name="mode" value="pickup" /><span>Személyes átvétel</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="co-date">Dátum *</label><input id="co-date" name="date" type="date" required /><p class="field-error" data-error-for="date" role="alert"></p></div>
+          <div class="field"><label for="co-name">Név *</label><input id="co-name" name="name" type="text" autocomplete="name" required /><p class="field-error" data-error-for="name" role="alert"></p></div>
+          <div class="field"><label for="co-phone">Telefon *</label><input id="co-phone" name="phone" type="tel" autocomplete="tel" required /><p class="field-error" data-error-for="phone" role="alert"></p></div>
+          <div class="field"><label for="co-email">E-mail *</label><input id="co-email" name="email" type="email" autocomplete="email" required /><p class="field-error" data-error-for="email" role="alert"></p></div>
+          <div class="field full" id="address-field"><label for="co-address">Szállítási cím *</label><input id="co-address" name="address" type="text" autocomplete="street-address" required /><p class="field-error" data-error-for="address" role="alert"></p></div>
+          <div class="full"><button type="submit" class="btn" data-magnetic>Megrendelés (bemutató)</button></div>
+        </form>
+      </div>
+      <aside class="checkout__box checkout__box--sticky" aria-label="Összesítés">
+        <h2 class="h3">Összesítés</h2>
+        <div class="sum"><span>Részösszeg</span><span id="co-sub"></span></div>
+        <div class="sum"><span>Szállítás</span><span id="co-ship"></span></div>
+        <div class="sum"><span>Összesen</span><b id="co-total"></b></div>
+        <p class="notice">Bemutató pénztár: nem történik fizetés, és semmilyen adat nem hagyja el a böngészőt.</p>
+      </aside>
+    </div>
+    <div class="thanks" id="order-done" hidden tabindex="-1" style="padding-bottom:6rem">
+      <h2 class="h2">Köszönjük a <em>megrendelést</em>!</h2>
+      <p class="notice">Ez egy bemutató: a rendelés nem lett elküldve, és fizetés sem történt.</p>
+      <div id="order-summary" style="width:100%;max-width:40rem"></div>
+      <a class="btn btn--ink" href="/bolt.html">Vissza a boltba</a>
+    </div>
+  </div>
+</Base>

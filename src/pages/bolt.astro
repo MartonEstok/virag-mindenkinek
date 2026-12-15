@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, categories } from '../lib';
+---
+<Base title="Bolt – Virág Mindenkinek" description="Csokrok, esküvői virágok, ajándék és szezonális dekorációk a Virág Mindenkinek boltjában, Dabason." page="shop" solidHeader>
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Bolt</span>
+      <h1 class="display" style="margin-top:1.2rem" data-split>Friss virágok, <em>kézzel</em> kötve</h1>
+      <p class="lead" data-reveal>Csokrok, esküvői virágok és alkalmi dekorok. A termékek és az árak bemutató helyettesítők.</p>
+    </div>
+  </section>
+  <section class="shop">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Kategóriák" id="filters">
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">Összes</button>
+        {categories.map((c) => <button type="button" class="chip" aria-pressed="false" data-filter={c}>{c}</button>)}
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status"></p>
+      <div class="cards cards--4" id="catalog">
+        {products.map((p) => <ProductCard product={p} reveal={false} sizes="(min-width:1200px) 22vw, (min-width:900px) 30vw, 50vw" />)}
+      </div>
+    </div>
+  </section>
+</Base>

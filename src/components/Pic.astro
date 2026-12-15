@@ -1,0 +1,34 @@
+---
+import images from '../content/images.json';
+import credits from '../content/credits.json';
+
+interface Props {
+  slug: keyof typeof images | string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  class?: string;
+  position?: string;
+  alt?: string;
+  decorative?: boolean;
+}
+const { slug, sizes = '100vw', loading = 'lazy', fetchpriority, class: cls, position, alt, decorative = false } = Astro.props;
+const meta = (images as Record<string, { w: number; h: number; widths: number[]; color: string }>)[slug];
+if (!meta) throw new Error(`Unknown image slug: ${slug}`);
+const credit = credits.photos.find((p) => p.slug === slug);
+const srcset = meta.widths.map((w) => `/img/${slug}-${w}.webp ${w}w`).join(', ');
+const mid = meta.widths.includes(1280) ? 1280 : meta.widths.at(-1);
+---
+<img
+  src={`/img/${slug}-${mid}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={meta.w}
+  height={meta.h}
+  alt={decorative ? '' : (alt ?? credit?.alt ?? '')}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  class={cls}
+  style={`${position ? `object-position:${position};` : ''}background:${meta.color}`}
+/>
