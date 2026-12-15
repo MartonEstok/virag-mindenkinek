@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import credits from '../content/credits.json';
+---
+<Base title="Képek – Virág Mindenkinek" description="A weboldalon használt fotók forrása és szerzői." page="credits" solidHeader>
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Képek</span>
+      <h1 class="display" style="margin-top:1.2rem">Fotók és <em>szerzők</em></h1>
+      <p class="lead">Minden fotó az <a href="https://unsplash.com/license" style="text-decoration:underline">Unsplash License</a> alatt érhető el.</p>
+    </div>
+  </section>
+  <section class="container credits">
+    {credits.photos.map((p) => (
+      <div class="credit">
+        <Pic slug={p.slug} sizes="96px" />
+        <p><a href={p.page} rel="noopener">{p.alt}</a><br />Szerző: <a href={p.authorUrl} rel="noopener">{p.author}</a> · Unsplash</p>
+      </div>
+    ))}
+  </section>
+</Base>

@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Blossom from '../components/Blossom.astro';
+import ProductCard from '../components/ProductCard.astro';
+import site from '../content/site.json';
+import { products, featuredSlugs } from '../lib';
+
+const featured = featuredSlugs.map((s) => products.find((p) => p.slug === s)!).filter(Boolean);
+const words = (t: string) => t.split(' ');
+const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const marquee = [...site.marquee, ...site.marquee];
+---
+<Base
+  title="Virág Mindenkinek – virágdekorációk esküvőre, rendezvényre | Dabas"
+  description="Esküvői, rendezvény-, kegyeleti és szezonális virágdekorációk Dabason: személyre szabva, harmonikus összhatással és átgondolt részletekkel."
+  page="home"
+>
+  <!-- Hero -->
+  <section class="hero on-dark" id="hero" aria-label="Kezdőlap">
+    <div class="hero__media" id="hero-media">
+      <Pic slug="peonies" sizes="100vw" loading="eager" fetchpriority="high" position="50% 45%" decorative />
+    </div>
+    <div class="container hero__inner">
+      <h1 class="display" data-split data-hero-title>Virágdekorációk esküvőre, <em>rendezvényre</em> és a fontos alkalmakra</h1>
+      <div class="hero__row">
+        <div data-hero-fade>
+          <p class="hero__sub">{site.hero.sub}</p>
+          <div class="hero__cta">
+            <button type="button" class="btn" data-open-inquiry data-magnetic>{site.hero.cta}</button>
+            <a class="btn btn--ghost" href="/bolt.html" data-magnetic>{site.hero.shopCta}</a>
+          </div>
+        </div>
+        <ul class="proof" data-hero-fade>
+          {site.hero.proof.map((p) => <li><b>{p.value}</b><span>{p.label}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="section manifesto" id="manifesto" aria-label="Bemutatkozás">
+    <div class="container">
+      <p class="manifesto__text" data-fill>{site.manifesto.p1}</p>
+      <p class="manifesto__text" data-fill>{site.manifesto.p2}</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services" id="szolgaltatasok" aria-labelledby="services-title">
+    <div class="container">
+      <div class="services__head">
+        <h2 class="h2" id="services-title" data-split>{site.services.heading}</h2>
+        <p class="lead" data-reveal>{site.services.intro}</p>
+      </div>
+      <div class="services__grid">
+        {site.services.items.map((s, i) => (
+          <article class="service" data-reveal>
+            <button type="button" class="arch service__img" data-open-inquiry data-occasion={s.title} data-cursor="Kérj ajánlatot" data-parallax-wrap aria-label={`${s.title}: kérj ajánlatot`}>
+              <Pic slug={s.image} sizes="(min-width:800px) 45vw, 100vw" />
+              <Pic slug={s.hoverImage} sizes="(min-width:800px) 45vw, 100vw" />
+            </button>
+            <div class="service__body">
+              <span class="service__no">0{i + 1}</span>
+              <h3 class="h2" style="font-size:clamp(2rem,4vw,3.4rem)">{s.title}</h3>
+              <p class="lead">{s.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="services__foot" data-reveal>
+        <button type="button" class="btn btn--ink" data-open-inquiry data-magnetic>{site.services.cta}</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured shop products -->
+  <section class="section" id="kedvencek" aria-labelledby="featured-title" style="background:var(--paper)">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,4rem)">
+        <h2 class="h2" id="featured-title" data-split>{site.featured.heading}</h2>
+        <a class="link-arrow" href="/bolt.html" data-reveal>{site.featured.cta} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="cards">
+        {featured.map((p) => <ProductCard product={p} sizes="(min-width:900px) 30vw, 50vw" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[0, 1].map(() => (
+        <div class="marquee__item-group" style="display:flex">
+          {marquee.map((w) => (
+            <span class="marquee__item">{w} <Blossom /></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Pillars -->
+  <section class="section pillars" id="reszletek" aria-labelledby="pillars-title">
+    <div class="container">
+      <div class="pillars__head">
+        <h2 class="h2" id="pillars-title" data-split>{site.pillars.heading}</h2>
+        <p class="lead" data-reveal>{site.pillars.intro}</p>
+      </div>
+      <div class="pillars__grid">
+        <div class="pillars__stack" aria-hidden="true" id="pillar-stack">
+          <div class="arch">
+            {site.pillars.items.map((p, i) => <Pic slug={p.image} sizes="42vw" class={i === 0 ? 'is-active' : ''} decorative />)}
+          </div>
+        </div>
+        <div class="pillars__list">
+          {site.pillars.items.map((p, i) => (
+            <article class="pillar" data-pillar={i}>
+              <div class="pic pillar__img"><Pic slug={p.image} sizes="100vw" /></div>
+              <span class="pillar__no">0{i + 1}</span>
+              <h3 class="h2" style="font-size:clamp(1.8rem,3.2vw,3rem)">{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About + counters -->
+  <section class="section about" id="rolam" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about__grid">
+        <div class="arch about__img" data-reveal="mask" data-parallax-wrap>
+          <Pic slug={site.about.image} sizes="(min-width:900px) 40vw, 100vw" position="50% 30%" />
+        </div>
+        <div class="about__text">
+          <span class="kicker" data-reveal>{site.about.kicker}</span>
+          <h2 class="h2" id="about-title" data-split>{site.about.title}</h2>
+          {site.about.text.map((t) => <p data-reveal>{t}</p>)}
+        </div>
+      </div>
+      <div class="counters" id="counters">
+        {site.about.counters.map((c, i) => (
+          <div class="counter" data-reveal>
+            <b data-count={c.value} data-suffix={i === 0 ? '+' : ''}>{fmt(c.value)}</b>
+            <span>{c.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section process on-dark" id="folyamat" aria-labelledby="process-title">
+    <div class="container process__head">
+      <span class="kicker" data-reveal>{site.process.kicker}</span>
+      <h2 class="h2" id="process-title" data-split>{site.process.title}</h2>
+    </div>
+    <div class="process__viewport">
+      <div class="container" style="padding-inline:var(--gutter)">
+        <ol class="process__track" id="process-track">
+          {site.process.steps.map((s, i) => (
+            <li class="step" data-step>
+              <span class="step__bud" aria-hidden="true"></span>
+              <span class="step__no">0{i + 1}</span>
+              <h3 class="h3">{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div class="container process__cta"><button type="button" class="btn" data-open-inquiry data-magnetic>{site.process.cta}</button></div>
+  </section>
+
+  <!-- Closing -->
+  <section class="section closing" id="kapcsolat" aria-labelledby="closing-title">
+    <div class="closing__bg" data-parallax-bg><Pic slug={site.closing.image} sizes="100vw" decorative /></div>
+    <div class="container closing__inner">
+      <h2 class="display" id="closing-title" data-split style="font-size:clamp(2.4rem,6.4vw,6rem);max-width:14ch">{site.closing.title}</h2>
+      <blockquote data-reveal>{site.closing.quote}</blockquote>
+      <p data-reveal>{site.closing.text}</p>
+      <button type="button" class="btn" data-open-inquiry data-magnetic data-reveal>{site.closing.cta}</button>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,165 @@
+---
+import '@fontsource-variable/fraunces/index.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/inter/index.css';
+import '../styles/global.css';
+import site from '../content/site.json';
+import Blossom from '../components/Blossom.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** folder depth of the page, 0 for the site root */
+  page?: 'home' | 'shop' | 'product' | 'cart' | 'contact' | 'credits';
+  solidHeader?: boolean;
+  ogImage?: string;
+}
+const { title, description, page = 'home', solidHeader = false, ogImage = '/img/peonies-1280.webp' } = Astro.props;
+const home = page === 'home';
+const anchor = (h: string) => (home ? h : `/${h}`);
+const c = site.contact;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Florist',
+  name: site.brand.name,
+  address: { '@type': 'PostalAddress', streetAddress: 'Bartók Béla út 46/B', postalCode: '2370', addressLocality: 'Dabas', addressCountry: 'HU' },
+  openingHours: 'Mo-Sa 08:30-17:30',
+  image: ogImage,
+  url: 'https://viragmindenkinek.hu/',
+};
+---
+<!doctype html>
+<html lang="hu" data-root="__ROOT__" data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="claude:search" content="A Hungarian florist website in a cream, deep green and blush look: a wide-open hero with peonies, large editorial text, wedding and event services, a bouquet shop with cart, a process section and an inquiry form. It reads like a high-end flower boutique or wedding florist landing page. Scroll to explore, open a bouquet, add it to the cart or request a quote." />
+    <meta name="theme-color" content="#1f2e24" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {home && <link rel="preload" as="image" href="/img/peonies-1920.webp" imagesrcset="/img/peonies-480.webp 480w, /img/peonies-800.webp 800w, /img/peonies-1280.webp 1280w, /img/peonies-1920.webp 1920w, /img/peonies-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" />}
+    <script is:inline>
+      (function (d) {
+        d.classList.add('js');
+        try {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+          else if (d.dataset.page === 'home' && !sessionStorage.getItem('vm-intro')) d.classList.add('js-intro');
+        } catch (e) {}
+        setTimeout(function () {
+          if (!d.classList.contains('motion-ready')) d.classList.add('motion-fail');
+        }, 4000);
+      })(document.documentElement);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="intro__petals" id="intro-petals"></div>
+      <div class="intro__word" id="intro-word"><span>Virág</span> <i>Mindenkinek</i></div>
+    </div>
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursor-label"></span></div>
+
+    <header class:list={['site-header', { 'is-solid': solidHeader }]} id="site-header" data-solid={solidHeader ? 'true' : 'false'}>
+      <a class="brand" href="/" aria-label="Virág Mindenkinek – kezdőlap">
+        <Blossom /> <span>Virág <i>Mindenkinek</i></span>
+      </a>
+      <nav class="nav" aria-label="Főmenü">
+        <a href="/bolt.html" aria-current={page === 'shop' || page === 'product' ? 'page' : undefined}>Bolt</a>
+        <a href={anchor('#szolgaltatasok')}>Szolgáltatások</a>
+        <a href={anchor('#rolam')}>Rólam</a>
+        <a href={anchor('#folyamat')}>Folyamat</a>
+        <a href="/kapcsolat.html" aria-current={page === 'contact' ? 'page' : undefined}>Kapcsolat</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-cart-open aria-label="Kosár, 0 tétel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <button type="button" class="btn btn--sm" data-open-inquiry data-cursor="Írj nekünk">Kérj ajánlatot</button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">Menü</button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Menü">
+      <a href="/bolt.html">Bolt</a>
+      <a href={anchor('#szolgaltatasok')}>Szolgáltatások</a>
+      <a href={anchor('#rolam')}>Rólam</a>
+      <a href={anchor('#folyamat')}>Folyamat</a>
+      <a href="/kapcsolat.html">Kapcsolat</a>
+      <button type="button" class="btn" data-open-inquiry>Kérj ajánlatot</button>
+    </div>
+
+    <main id="main"><slot /></main>
+
+    <footer class="footer on-dark">
+      <div class="container">
+        <div class="footer__grid">
+          <div>
+            <a class="brand" href="/"><Blossom /> <span>Virág <i>Mindenkinek</i></span></a>
+            <p class="lead" style="margin-top:1.4rem;max-width:22em">Virágdekorációk esküvőre, rendezvényre és a fontos alkalmakra.</p>
+          </div>
+          <div>
+            <p class="foot-h">Üzlet</p>
+            <address>
+              {c.address.map((l) => <span>{l}<br /></span>)}
+              {c.hours}
+            </address>
+          </div>
+          <div>
+            <p class="foot-h">Kapcsolat</p>
+            <ul>
+              <li><a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></li>
+              <li><a href={`mailto:${c.email}`}>{c.email}</a></li>
+              <li><a href={c.facebook}>Facebook</a></li>
+              <li><a href={c.instagram}>Instagram</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="foot-h">Oldalak</p>
+            <ul>
+              <li><a href="/bolt.html">Bolt</a></li>
+              <li><a href="/kosar.html">Kosár</a></li>
+              <li><a href="/kapcsolat.html">Kapcsolat</a></li>
+              <li><a href="/kepek.html">Képek</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">Virág <i>Mindenkinek</i></div>
+      <div class="container footer__bar"><span>{site.copyright}</span><span>Bemutató változat · a termékek és az adatok helyettesítők</span></div>
+    </footer>
+
+    <div class="overlay" id="overlay" data-overlay></div>
+
+    <aside class="drawer" id="cart-drawer" aria-label="Kosár" aria-hidden="true">
+      <div class="drawer__head">
+        <h2 class="drawer__title">Kosár</h2>
+        <button type="button" class="icon-btn" data-cart-close aria-label="Bezárás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="drawer__body" id="cart-lines"></div>
+      <div class="drawer__foot" id="cart-foot"></div>
+    </aside>
+
+    <dialog class="inquiry" id="inquiry" aria-labelledby="inquiry-title">
+      <div class="inquiry__inner">
+        <button type="button" class="icon-btn inquiry__close" data-dialog-close aria-label="Bezárás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <span class="kicker">Kérj ajánlatot</span>
+        <h2 class="h2" id="inquiry-title" style="margin:1rem 0 2rem">Írd meg az <em>elképzeléseidet</em></h2>
+        <InquiryForm idPrefix="dlg" />
+      </div>
+    </dialog>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

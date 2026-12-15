@@ -1,0 +1,130 @@
+{
+  "brand": { "name": "Virág Mindenkinek", "legal": "VIRÁG MINDENKINEK" },
+  "hero": {
+    "h1": "Virágdekorációk esküvőre, rendezvényre és a fontos alkalmakra",
+    "sub": "Esküvői, rendezvény-, kegyeleti és szezonális virágdekorációk — személyre szabva, harmonikus összhatással és átgondolt részletekkel.",
+    "cta": "Kérj ajánlatot",
+    "shopCta": "Bolt",
+    "proof": [
+      { "value": "20+", "label": "év a szakmában", "placeholder": true },
+      { "value": "4,9", "label": "vendégértékelés", "placeholder": true },
+      { "value": "Dabas", "label": "családi műhely", "placeholder": true }
+    ]
+  },
+  "manifesto": {
+    "p1": "A virágdekoráció akkor működik igazán jól, ha nem különálló elemként készül el, hanem az alkalomhoz, a helyszínhez és a hangulathoz igazodik. Nálunk a tervezés mindig ebből indul: mi illik hozzátok, mi áll jól a térben, és mitől lesz a végeredmény egyszerre természetes, rendezett és időtálló.",
+    "p2": "Esküvőknél a személyes részletekre, rendezvényeknél az egységes látványra, kegyeleti munkáknál a visszafogott méltóságra, szezonális dekoroknál pedig az adott időszak karakterére figyelünk. A közös pont minden esetben ugyanaz: arányérzék, szezonális gondolkodás és pontos kivitelezés."
+  },
+  "services": {
+    "heading": "Kiemelt Szolgáltatásaink",
+    "intro": "Rövid egyeztetés után segítünk eligazodni a lehetőségek között, és személyre szabott javaslatot adunk.",
+    "cta": "Vedd fel a kapcsolatot",
+    "items": [
+      {
+        "slug": "eskuvo",
+        "title": "Esküvő",
+        "text": "Menyasszonyi csokor, ceremóniatér, asztaldíszek: a személyes részletekre figyelve, egy közös hangulatba hangolva.",
+        "image": "arch",
+        "hoverImage": "white-bouquet",
+        "placeholder": true
+      },
+      {
+        "slug": "rendezveny",
+        "title": "Rendezvény",
+        "text": "Egységes látvány a helyszínhez igazítva: bejárat, asztalok és terek, amelyek az egész estén jól működnek.",
+        "image": "table-candles",
+        "hoverImage": "outdoor-table",
+        "placeholder": true
+      }
+    ]
+  },
+  "featured": {
+    "heading": "A bolt kedvencei",
+    "cta": "Az egész bolt",
+    "placeholder": true
+  },
+  "marquee": ["pünkösdi rózsa", "bazsarózsa", "tulipán", "hortenzia", "liliom", "boglárka", "rózsa", "orgona", "szegfű", "szarkaláb"],
+  "pillars": {
+    "heading": "Átgondolt részletek",
+    "intro": "Négy gondolat, amely minden munkánkat végigkíséri.",
+    "introPlaceholder": true,
+    "items": [
+      {
+        "title": "Finom arányok, harmonikus összkép",
+        "text": "A dekoráció tervezésénél mindig azt nézzük, mi hogyan működik együtt. A virágok mennyisége, a színek aránya, a textúrák és a tér mérete mind befolyásolják a végeredményt. Ettől lesz a látvány nemcsak szép, hanem rendezett, jól olvasható és hosszabb távon is időtálló.",
+        "image": "peony-macro"
+      },
+      {
+        "title": "Szezonális választás, természetesebb hatás",
+        "text": "Szívesen dolgozunk szezonális, friss virágokkal, mert ezekkel általában könnyebb harmonikus és őszinte karakterű kompozíciót építeni. A szezonális gondolkodás nemcsak esztétikai döntés, hanem praktikus is: sok esetben tartósságban, arányban és összhatásban is jobb eredményt ad.",
+        "image": "tulips"
+      },
+      {
+        "title": "Átgondolt részletek, kényelmesebb használat",
+        "text": "Egy csokor, asztaldísz vagy helyszíni dekor nem önmagában létezik. Kézben tartják, körbejárják, fotózzák, mellette ülnek vagy előtte állnak. Ezért figyelünk a méretre, a foghatóságra, a nézőpontokra és arra is, hogy a dekor ne csak közelről legyen szép, hanem használat közben is jól működjön.",
+        "image": "arranging"
+      },
+      {
+        "title": "Pontos szervezés, nyugodtabb előkészítés",
+        "text": "A jó virágdekor nem az utolsó pillanatban áll össze. Az egyeztetés, a tervezés, a beszerzés, az előkészítés és a helyszíni időzítés együtt ad biztonságot. Ettől lesz a folyamat átláthatóbb számodra, és ettől tud a kivitelezés is nyugodtabban, pontosabban működni.",
+        "image": "hall"
+      }
+    ]
+  },
+  "about": {
+    "kicker": "Rólam",
+    "title": "Személyes figyelem, biztos szakmai kéz",
+    "text": [
+      "A virágdekoráció számomra nem öncélú látvány, hanem olyan részlet, ami sokat ad az alkalom hangulatához.",
+      "Szeretek úgy tervezni, hogy a végeredmény ne csak szép legyen, hanem arányos, természetes és valóban odaillő.",
+      "Minden munkában azt keresem, mitől lesz az összhatás egységesebb, nyugodtabb és személyesebb. Ezért fontos számomra a rövid, tiszta egyeztetés, a szezonális gondolkodás és az, hogy a dekoráció végül ne csak jól nézzen ki, hanem jól is működjön."
+    ],
+    "image": "florist-work",
+    "counters": [
+      { "label": "Éve a szakmában", "value": 20, "placeholder": true },
+      { "label": "Elkészült dekoráció", "value": 480, "placeholder": true },
+      { "label": "Visszatérő ügyfél", "value": 310, "placeholder": true },
+      { "label": "Szál virág", "value": 120000, "placeholder": true }
+    ]
+  },
+  "process": {
+    "kicker": "Így tudunk együtt dolgozni",
+    "title": "A közös munka menete",
+    "cta": "Kérj ajánlatot",
+    "steps": [
+      {
+        "title": "Kapcsolatfelvétel és rövid egyeztetés",
+        "text": "Megírod, milyen alkalomra keresel virágdekorációt, mi az elképzelésed, és miben kérsz segítséget. Első körben tisztázzuk a fő irányt, a helyszínt, az időpontot és a stílust, hogy gyorsan lássuk, milyen megoldás illik hozzád."
+      },
+      {
+        "title": "Tervezés és ajánlatadás",
+        "text": "A megbeszéltek alapján összeállítjuk a javaslatot. Ha szükséges, szín- és hangulati irányt is mutatunk, hogy könnyebb legyen dönteni. Az ajánlat átlátható, a szolgáltatáselemek jól elkülönülnek benne."
+      },
+      {
+        "title": "Előkészítés és finomhangolás",
+        "text": "A kiválasztott virágokat és dekorációs elemeket a megbeszélt koncepció szerint készítjük elő. Ha időközben valami változik, rugalmasan pontosítjuk a részleteket, hogy a végeredmény továbbra is egységes maradjon."
+      },
+      {
+        "title": "Kivitelezés az alkalomhoz igazítva",
+        "text": "Az átadás, a szállítás vagy a helyszíni dekorálás mindig az adott alkalomhoz igazodik. Esküvőnél, rendezvénynél és kegyeleti munkánál is arra figyelünk, hogy minden a megfelelő időben, rendezett formában és a megbeszéltek szerint készüljön el."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Természetes szépség, átgondolt jelenlét",
+    "quote": "A jó virágdekoráció nem hangos, mégis sokat ad az alkalomhoz. Akkor működik igazán jól, ha harmonikusan illeszkedik a térhez, az eseményhez és ahhoz, akinek készül.",
+    "text": "Ha már van elképzelésed, vagy még csak keresed a hozzád illő irányt, szívesen segítünk megtalálni a megfelelő megoldást.",
+    "cta": "Írd meg az elképzeléseidet",
+    "image": "table-white"
+  },
+  "contact": {
+    "placeholder": true,
+    "address": ["Bartók Béla út 46/B", "2370 Dabas"],
+    "hours": "H–Szo 8:30–17:30",
+    "phone": "+36 29 000 000",
+    "email": "info@viragmindenkinek.hu",
+    "facebook": "#",
+    "instagram": "#"
+  },
+  "copyright": "Copyright © 2026 VIRÁG MINDENKINEK"
+}

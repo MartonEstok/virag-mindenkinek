@@ -1,0 +1,21 @@
+---
+import Pic from './Pic.astro';
+import { ft, fromPrice, type Product } from '../lib';
+interface Props { product: Product; sizes?: string; reveal?: boolean }
+const { product: p, sizes = '(min-width:900px) 30vw, 50vw', reveal = true } = Astro.props;
+const calm = p.category === 'Kegyeleti';
+---
+<a class="card" href={`/bolt/${p.slug}.html`} data-category={p.category} data-calm={calm ? '' : undefined} data-tilt={calm ? undefined : ''} data-reveal={reveal ? '' : undefined} data-cursor={calm ? undefined : 'Megnézem'} aria-label={`${p.name}, ${ft(fromPrice(p))}-tól`}>
+  <div class="pic card__img">
+    {p.tag && <span class="card__tag">{p.tag}</span>}
+    <Pic slug={p.images[0]} sizes={sizes} />
+    <Pic slug={p.images[1]} sizes={sizes} />
+  </div>
+  <div>
+    <div class="card__meta">
+      <h3 class="card__name">{p.name}</h3>
+      <span class="card__price">{ft(fromPrice(p))}-tól</span>
+    </div>
+    <span class="card__cat">{p.category}</span>
+  </div>
+</a>

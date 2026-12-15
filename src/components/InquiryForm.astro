@@ -1,0 +1,48 @@
+---
+const { idPrefix = 'inq' } = Astro.props;
+---
+<form class="form form--cols" data-inquiry-form novalidate>
+  <div class="field">
+    <label for={`${idPrefix}-name`}>Név *</label>
+    <input id={`${idPrefix}-name`} name="name" type="text" autocomplete="name" required />
+    <p class="field-error" data-error-for="name" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for={`${idPrefix}-email`}>E-mail *</label>
+    <input id={`${idPrefix}-email`} name="email" type="email" autocomplete="email" required />
+    <p class="field-error" data-error-for="email" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for={`${idPrefix}-phone`}>Telefon</label>
+    <input id={`${idPrefix}-phone`} name="phone" type="tel" autocomplete="tel" />
+    <p class="field-error" data-error-for="phone" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for={`${idPrefix}-occasion`}>Alkalom</label>
+    <select id={`${idPrefix}-occasion`} name="occasion">
+      <option>Esküvő</option>
+      <option>Rendezvény</option>
+      <option>Egyéb</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for={`${idPrefix}-date`}>Dátum</label>
+    <input id={`${idPrefix}-date`} name="date" type="date" />
+  </div>
+  <div class="field">
+    <label for={`${idPrefix}-venue`}>Helyszín</label>
+    <input id={`${idPrefix}-venue`} name="venue" type="text" />
+  </div>
+  <div class="field full">
+    <label for={`${idPrefix}-message`}>Üzenet *</label>
+    <textarea id={`${idPrefix}-message`} name="message" required></textarea>
+    <p class="field-error" data-error-for="message" role="alert"></p>
+  </div>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="full"><button type="submit" class="btn">Küldés</button></div>
+</form>
+<div class="thanks" data-inquiry-thanks hidden tabindex="-1">
+  <h3 class="h3">Köszönjük!</h3>
+  <p class="lead">Megkaptuk az üzenetedet, hamarosan jelentkezünk.</p>
+  <p class="notice">Bemutató változat: az üzenet nem lett elküldve sehova.</p>
+</div>

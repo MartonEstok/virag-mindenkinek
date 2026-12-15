@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import site from '../content/site.json';
+const c = site.contact;
+---
+<Base title="Kapcsolat – Virág Mindenkinek" description="Kérj ajánlatot esküvői vagy rendezvény virágdekorációra, Dabas." page="contact" solidHeader>
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Kérj ajánlatot</span>
+      <h1 class="display" style="margin-top:1.2rem" data-split>Írd meg az <em>elképzeléseidet</em></h1>
+    </div>
+  </section>
+  <section class="section" style="padding-top:2rem">
+    <div class="container" style="display:grid;gap:4rem" id="contact-grid">
+      <div style="max-width:46rem"><InquiryForm idPrefix="pg" /></div>
+      <div class="checkout__box" style="max-width:26rem;align-self:start">
+        <h2 class="h3">Üzlet</h2>
+        <address style="font-style:normal">{c.address[0]}<br />{c.address[1]}<br />{c.hours}</address>
+        <p><a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

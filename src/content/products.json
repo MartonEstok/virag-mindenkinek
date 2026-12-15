@@ -1,0 +1,398 @@
+{
+  "note": "All products, names, prices and descriptions are placeholders for the client to replace.",
+  "categories": [
+    "Csokrok",
+    "Esküvő",
+    "Alkalmak",
+    "Szezonális",
+    "Kegyeleti"
+  ],
+  "featured": [
+    "bazsarozsa-felho",
+    "menyasszonyi-krem",
+    "tulipan-kraft"
+  ],
+  "deliveryFee": 1490,
+  "freeDeliveryFrom": 25000,
+  "products": [
+    {
+      "slug": "bazsarozsa-felho",
+      "name": "Bazsarózsa felhő",
+      "category": "Csokrok",
+      "description": "Telt, puha bazsarózsák zölddel keretezve. A szezon legkedveltebb, kézben tartva is légies csokra.",
+      "images": [
+        "peonies",
+        "peony-garden"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 12900
+        },
+        {
+          "name": "Közepes",
+          "price": 17400
+        },
+        {
+          "name": "Nagy",
+          "price": 23200
+        }
+      ],
+      "tag": "Szezonális",
+      "placeholder": true
+    },
+    {
+      "slug": "tulipan-kraft",
+      "name": "Tulipán kraft papírban",
+      "category": "Csokrok",
+      "description": "Üde tulipánok természetes csomagolásban: egyszerű, vidám ajándék, ami órákig díszíti a fogadó kezét.",
+      "images": [
+        "tulips",
+        "peony-macro"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 7900
+        },
+        {
+          "name": "Közepes",
+          "price": 10600
+        },
+        {
+          "name": "Nagy",
+          "price": 14200
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "vorosrozsa-este",
+      "name": "Vörös rózsa este",
+      "category": "Csokrok",
+      "description": "Mély vörös rózsák finom zölddel. Egyszerű, elegáns gesztus, ha a szavak nem elegendőek.",
+      "images": [
+        "red-rose",
+        "woman-bouquet"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 14900
+        },
+        {
+          "name": "Közepes",
+          "price": 20100
+        },
+        {
+          "name": "Nagy",
+          "price": 26800
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "pasztell-kezikotes",
+      "name": "Pasztell kézikötés",
+      "category": "Csokrok",
+      "description": "Krém és rózsaszín virágok lazán kötve, ahogy a kerti csokrok készülnek: természetes vonalakkal.",
+      "images": [
+        "hand-peony",
+        "arranging"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 11900
+        },
+        {
+          "name": "Közepes",
+          "price": 16000
+        },
+        {
+          "name": "Nagy",
+          "price": 21400
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "hortenzia-ujj",
+      "name": "Hortenzia és szárak",
+      "category": "Csokrok",
+      "description": "Dús, rózsaszín hortenziák, kézzel megkötve. Egy vázában önmagában is teljes hatású.",
+      "images": [
+        "hydrangea",
+        "arranging"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 13500
+        },
+        {
+          "name": "Közepes",
+          "price": 18200
+        },
+        {
+          "name": "Nagy",
+          "price": 24300
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "menyasszonyi-krem",
+      "name": "Menyasszonyi csokor, krém",
+      "category": "Esküvő",
+      "description": "Fehér és krémszínű rózsák, apró zöldekkel: időtlen menyasszonyi csokor, a ruhához és az alkalomhoz igazítva.",
+      "images": [
+        "white-bouquet",
+        "hand-peony"
+      ],
+      "sizes": [
+        {
+          "name": "Kerek",
+          "price": 24900
+        },
+        {
+          "name": "Kaszkád",
+          "price": 30900
+        },
+        {
+          "name": "Egyedi",
+          "price": 36900
+        }
+      ],
+      "tag": "Esküvő",
+      "placeholder": true
+    },
+    {
+      "slug": "szertartas-iv",
+      "name": "Szertartás ív dísz",
+      "category": "Esküvő",
+      "description": "Az eskető ív virágdísze zölddel, rózsákkal és lágy textíliával. A helyszínhez mérten, egyeztetés alapján.",
+      "images": [
+        "arch",
+        "hall"
+      ],
+      "sizes": [
+        {
+          "name": "Egyoldali",
+          "price": 59900
+        },
+        {
+          "name": "Kétoldali",
+          "price": 83900
+        },
+        {
+          "name": "Teljes ív",
+          "price": 113900
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "hosszu-asztal-dekor",
+      "name": "Hosszú asztal futó",
+      "category": "Esküvő",
+      "description": "Folyamatos virágfutó a vendégasztalra, fehér virágokkal és zölddel. Ára folyóméterenként értendő.",
+      "images": [
+        "table-white",
+        "outdoor-table"
+      ],
+      "sizes": [
+        {
+          "name": "2 méter",
+          "price": 18900
+        },
+        {
+          "name": "4 méter",
+          "price": 34900
+        },
+        {
+          "name": "6 méter",
+          "price": 50900
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "ajandek-mini",
+      "name": "Ajándék mini csokor",
+      "category": "Alkalmak",
+      "description": "Kézben fogható kis csokor: születésnapra, köszönetnek, vendégségbe vagy csak úgy.",
+      "images": [
+        "woman-bouquet",
+        "red-rose"
+      ],
+      "sizes": [
+        {
+          "name": "Mini",
+          "price": 6900
+        },
+        {
+          "name": "Kicsi",
+          "price": 9400
+        },
+        {
+          "name": "Közepes",
+          "price": 12400
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "gyertyas-asztaldisz",
+      "name": "Gyertyás asztaldísz",
+      "category": "Alkalmak",
+      "description": "Színes kisvázák és gyertyák egy asztalra, vacsorákra, évfordulókra, családi ünnepekre.",
+      "images": [
+        "table-candles",
+        "outdoor-table"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 16900
+        },
+        {
+          "name": "Közepes",
+          "price": 22800
+        },
+        {
+          "name": "Nagy",
+          "price": 30400
+        }
+      ],
+      "tag": "Új",
+      "placeholder": true
+    },
+    {
+      "slug": "evfordulo-rozsa",
+      "name": "Rózsaszín rózsák",
+      "category": "Alkalmak",
+      "description": "Halvány rózsaszín rózsák, puha, romantikus hangulatban. Évfordulóra, névnapra, bocsánatkérésre.",
+      "images": [
+        "pink-roses",
+        "red-rose"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 15900
+        },
+        {
+          "name": "Közepes",
+          "price": 21400
+        },
+        {
+          "name": "Nagy",
+          "price": 28600
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "nyari-kert",
+      "name": "Nyári kert",
+      "category": "Szezonális",
+      "description": "Kertből ihletett, laza nyári csokor friss, szezonális virágokból. Összetétele a napi kínálattól függ.",
+      "images": [
+        "peony-garden",
+        "peonies"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 10900
+        },
+        {
+          "name": "Közepes",
+          "price": 14700
+        },
+        {
+          "name": "Nagy",
+          "price": 19600
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "adventi-rozsak",
+      "name": "Adventi rózsák",
+      "category": "Szezonális",
+      "description": "Meleg, téli hangulat a lakásba: rózsák és zöldek, ünnepi asztalra vagy ajándékba.",
+      "images": [
+        "pink-roses",
+        "hydrangea"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 17900
+        },
+        {
+          "name": "Közepes",
+          "price": 22900
+        },
+        {
+          "name": "Nagy",
+          "price": 28900
+        }
+      ],
+      "tag": "Szezonális",
+      "placeholder": true
+    },
+    {
+      "slug": "feher-liliom",
+      "name": "Fehér liliomok",
+      "category": "Kegyeleti",
+      "description": "Visszafogott, méltóságteljes fehér liliomok. Szállítás a megadott helyre, időpontra.",
+      "images": [
+        "lilies",
+        "white-bouquet"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 14900
+        },
+        {
+          "name": "Közepes",
+          "price": 21900
+        },
+        {
+          "name": "Nagy",
+          "price": 30900
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "kegyeleti-rozsa",
+      "name": "Kegyeleti rózsacsokor",
+      "category": "Kegyeleti",
+      "description": "Halk színű rózsák, egyszerű kötésben. Együttérzésünk kifejezésére, a család kívánságai szerint.",
+      "images": [
+        "pink-roses",
+        "lilies"
+      ],
+      "sizes": [
+        {
+          "name": "Kicsi",
+          "price": 13900
+        },
+        {
+          "name": "Közepes",
+          "price": 19900
+        },
+        {
+          "name": "Nagy",
+          "price": 27900
+        }
+      ],
+      "placeholder": true
+    }
+  ]
+}

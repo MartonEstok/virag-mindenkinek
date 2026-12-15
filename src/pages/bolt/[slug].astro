@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, ft, type Product } from '../../lib';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+const { product: p } = Astro.props as { product: Product };
+const related = products.filter((x) => x.category === p.category && x.slug !== p.slug).concat(products.filter((x) => x.category !== p.category)).slice(0, 3);
+---
+<Base title={`${p.name} – Virág Mindenkinek`} description={p.description} page="product" solidHeader ogImage={`/img/${p.images[0]}-1280.webp`}>
+  <section class="container product" data-product={p.slug}>
+    <div class="product__gallery">
+      {p.images.map((img, i) => (
+        <div class="pic"><Pic slug={img} sizes="(min-width:900px) 50vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} /></div>
+      ))}
+    </div>
+    <div class="product__info">
+      <p class="crumbs"><a href="/bolt.html">Bolt</a> / {p.category}</p>
+      <h1 class="display" style="font-size:clamp(2.4rem,5vw,4.6rem)">{p.name}</h1>
+      <p class="product__price" id="price" aria-live="polite">{ft(p.sizes[0].price)}</p>
+      <p class="lead">{p.description}</p>
+
+      <form id="add-form" class="form" novalidate>
+        <fieldset class="field" style="border:0;padding:0;margin:0">
+          <legend>Méret</legend>
+          <div class="choice" role="radiogroup">
+            {p.sizes.map((s, i) => (
+              <label class="pill"><input type="radio" name="size" value={s.name} data-price={s.price} checked={i === 0} /><span>{s.name} · {ft(s.price)}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="qty-input">Mennyiség</label>
+          <div class="qty" style="justify-self:start">
+            <button type="button" data-qty-minus aria-label="Kevesebb">−</button>
+            <output id="qty-out" for="qty-input">1</output>
+            <button type="button" data-qty-plus aria-label="Több">+</button>
+          </div>
+          <input id="qty-input" type="hidden" value="1" />
+        </div>
+        <div class="field">
+          <label for="card-msg">Üzenet a kártyára (nem kötelező)</label>
+          <textarea id="card-msg" name="message" maxlength="200" rows="3"></textarea>
+          <p class="counter-note"><span id="msg-count">0</span>/200</p>
+        </div>
+        <button type="submit" class="btn" data-magnetic>Kosárba</button>
+        <p class="form-note">Bemutató termék: a rendelés nem kerül elküldésre.</p>
+      </form>
+    </div>
+  </section>
+  <section class="section" style="background:var(--paper-2)">
+    <div class="container">
+      <h2 class="h2" style="margin-bottom:3rem">Ezek is tetszhetnek</h2>
+      <div class="cards">{related.map((r) => <ProductCard product={r} reveal={false} />)}</div>
+    </div>
+  </section>
+</Base>
